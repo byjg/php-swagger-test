@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## Breaking Changes
 
 - `Schema::getInstance()`, deprecated since 6.0, is removed. Use `Schema::fromFile()` for a file,
@@ -88,7 +85,7 @@
   `*+json` type (RFC 6839, e.g. `application/merge-patch+json`) as JSON, any `*/xml` or `*+xml`
   type (e.g. `application/problem+xml`) as XML, multipart and urlencoded forms as fields, and
   anything else as the raw string. Without a `Content-Type`, a body that is not JSON is kept as a
-  string. Before, a request of any other type raised
+  string. Before, a request of any other type (`application/x-www-form-urlencoded` included) raised
   `InvalidRequestException: Cannot handle Content Type`, an XML request could not be validated,
   only `text/xml` and `application/xml` responses were read as XML, and a non-JSON response
   without a `Content-Type` became `null` ("Body is expected"); it is now matched as `text/plain`.
@@ -147,9 +144,6 @@
 
 - `byjg/restserver` is now `^7.0`.
 - `byjg/webrequest` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 

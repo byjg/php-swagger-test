@@ -40,7 +40,7 @@ to fit your framework, this is exactly the right place to do it.
 
 ## Using with RestServer component
 
-The [byjg/restserver](https://github.com/byjg/php-restserver) component can be used to create a server that handles
+The [byjg/restserver](https://opensource.byjg.com/docs/php/restserver) component can be used to create a server that handles
 requests based on OpenAPI/Swagger specifications. This is useful for testing your API without setting up a full web
 server.
 

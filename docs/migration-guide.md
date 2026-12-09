@@ -482,7 +482,7 @@ public function testWithHelper()
 #### 3. Response Inspection
 
 :::tip Response Analysis
-Both methods return the response, allowing you to inspect it further:
+`sendRequest()` returns the response, allowing you to inspect it further:
 :::
 
 ```php title="Example: Inspecting response data"
@@ -505,9 +505,20 @@ $this->assertEquals('Fluffy', $body['name']);
     - `Schema::getInstance()` deprecated (use `fromJson()`, `fromArray()`, or `fromFile()`)
     - `assertRequest()` deprecated (use `sendRequest()`)
     - `makeRequest()` deprecated (use `ApiRequester` fluent interface)
-- **Version 7.0**: all three are removed
+- **Version 7.0**: all three are removed, together with `setRequester()` and `getRequester()`
+  (pass the requester to `sendRequest()`)
 
 :::
+
+### Other Changes in 7.0
+
+- A class that extends `Body` and overrides `match()` has to add the second argument:
+  `match(mixed $body, ?string $contentType = null)`.
+- Request and response bodies are validated against the media type of their `Content-Type` header. A type the
+  operation does not document fails with `NotMatchedException` (before, a request of an unknown type threw
+  `InvalidRequestException`). See [Supported Content Types](advanced-usage.md#supported-content-types).
+- The HTTP method is sent as given: use `'POST'`, not `'post'`, with `ApiRequester`.
+- `minLength`, `maxLength`, `minimum` and `maximum` are now enforced.
 
 ### Need Help?
 

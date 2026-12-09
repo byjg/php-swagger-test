@@ -43,7 +43,7 @@ This table shows the differences between supported OpenAPI versions and their im
 | Links                          | ❌                        | ⚠️ (not implemented) | ⚠️ (not implemented) |
 | **JSON Schema Compatibility**  |
 | JSON Schema Version            | Custom                   | Modified subset      | Full 2020-12         |
-| $schema declaration            | ❌                        | ❌                    | ✅                    |
+| jsonSchemaDialect declaration  | ❌                        | ❌                    | ✅                    |
 
 ## Legend
 
