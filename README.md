@@ -72,8 +72,8 @@ For details on the schema classes and their specific features, see [Schema Class
 
 PHP Swagger Test can help you to test your REST API. You can use this tool both for Unit Tests or Functional Tests.
 
-This tool reads an OpenAPI/Swagger specification in JSON format (not YAML) and enables you to test the request and
-response.
+This tool reads an OpenAPI/Swagger specification in JSON format (not YAML), or from a PHP file that returns it as an
+array, and enables you to test the request and response.
 You can use the tool "[https://github.com/zircote/swagger-php](https://github.com/zircote/swagger-php)" for creating the JSON file when you are developing your
 REST API.
 
@@ -102,7 +102,7 @@ The ApiTestCase's assertion process is based on throwing exceptions if some vali
 
 ## References
 
-This project uses the [byjg/webrequest](https://github.com/byjg/webrequest) component.
+This project uses the [byjg/webrequest](https://opensource.byjg.com/docs/php/webrequest) component.
 It implements the PSR-7 specification, and a HttpClient / MockClient to do the requests.
 Check it out to get more information.
 

@@ -137,28 +137,6 @@ class FileUploadTest extends \ByJG\ApiTools\ApiTestCase
 }
 ```
 
-### Simplified File Upload (Base64)
-
-For simpler testing, you can use base64-encoded content:
-
-```php
-public function testUploadImageSimplified(): void
-{
-    $request = new ApiRequester();
-    $request
-        ->withMethod('POST')
-        ->withPath('/pet/1/uploadImage')
-        ->withRequestBody([
-            'file' => base64_encode(file_get_contents(__DIR__ . '/fixtures/test-image.jpg')),
-            'filename' => 'test-image.jpg',
-            'mimeType' => 'image/jpeg'
-        ])
-        ->expectStatus(200);
-
-    $this->sendRequest($request);
-}
-```
-
 ### OpenAPI Specification for File Uploads
 
 Your OpenAPI spec should define file uploads like this:
@@ -234,6 +212,7 @@ servers:
 
 ```php
 <?php
+use ByJG\ApiTools\ApiRequester;
 use ByJG\ApiTools\OpenApi\OpenApiSchema;
 
 class ServerVariableTest extends \ByJG\ApiTools\ApiTestCase

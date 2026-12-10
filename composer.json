@@ -1,6 +1,6 @@
 {
   "name": "byjg/swagger-test",
-  "description": "A set of tools for testing your REST calls based on the OpenApi specification using PHPUnit. Currently, this library supports the OpenApi specifications 2.0 (formerly swagger) and 3.0.",
+  "description": "A set of tools for testing your REST calls based on the OpenApi specification using PHPUnit. Currently, this library supports the OpenApi specifications 2.0 (formerly swagger), 3.0 and 3.1.",
   "minimum-stability": "dev",
   "prefer-stable": true,
   "license": "MIT",

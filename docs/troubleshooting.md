@@ -403,7 +403,8 @@ Use online validators to ensure your specification is valid:
 
 ### 4. Check JSON vs YAML
 
-This library requires OpenAPI specifications in **JSON format**, not YAML.
+This library requires OpenAPI specifications in **JSON format**, not YAML. `Schema::fromFile()` also reads a PHP
+file that returns the specification as an array (`<?php return [...];`).
 
 Convert YAML to JSON:
 
@@ -493,14 +494,5 @@ $this->sendRequest($request);
 
 ### Testing File Uploads
 
-```php
-$request = new \ByJG\ApiTools\ApiRequester();
-$request
-    ->withMethod('POST')
-    ->withPath('/pet/1/uploadImage')
-    ->withRequestBody([
-        'file' => base64_encode(file_get_contents('/path/to/image.jpg')),
-        'filename' => 'image.jpg'
-    ]);
-$this->sendRequest($request);
-```
+Send the file as `multipart/form-data`, the content type the upload operation documents; see
+[Multipart Form Data and File Uploads](advanced-usage.md#multipart-form-data-and-file-uploads).
